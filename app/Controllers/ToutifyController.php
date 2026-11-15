@@ -49,7 +49,11 @@ final class ToutifyController
         // A few sign-ins in flight at once (several tabs) is fine; more is not.
         $pending = array_slice($pending, -4, null, true);
 
-        $auth = Client::authorization(($_GET['signup'] ?? '') === '1');
+        try {
+            $auth = Client::authorization(($_GET['signup'] ?? '') === '1');
+        } catch (\Throwable $e) {
+            $this->refuse('We could not reach Toutify just now. Please try again in a moment.', 'could not start sign-in: ' . $e->getMessage());
+        }
         $pending[$auth['state']] = ['nonce' => $auth['nonce'], 'verifier' => $auth['verifier'], 'at' => time()];
         $_SESSION['toutify_auth'] = $pending;
 
