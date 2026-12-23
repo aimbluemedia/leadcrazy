@@ -1,6 +1,7 @@
 <?php /** @var ?string $title @var ?string $description */ use App\Support\View; ?>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="monster101-verification" content="58fb7de881ffab5dec1d0e0b5d1ecc8f">
 <title><?= View::e($title ?? 'LeadCrazy') ?></title>
 <?php if (!empty($description)): ?><meta name="description" content="<?= View::e($description) ?>"><?php endif; ?>
 <link rel="preconnect" href="https://fonts.googleapis.com">
